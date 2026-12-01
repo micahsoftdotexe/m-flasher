@@ -51,6 +51,25 @@ from its keys, but **DOWNLOAD MODE** works on it. Installing
 [m-bootloader](https://github.com/jvitkauskas/m-bootloader) adds the keys and
 a recovery menu for when the firmware does not start.
 
+### NixOS
+
+The repository is a flake. Its NixOS module installs M-Flasher together with
+the udev rule and the SCSI generic driver (`sg`), so that it runs as you,
+without root:
+
+```nix
+# your system's flake.nix
+inputs.m-flasher.url = "github:jvitkauskas/m-flasher";
+
+# in nixosSystem { modules = [ ... ]; }
+inputs.m-flasher.nixosModules.default
+{ programs.m-flasher.enable = true; }
+```
+
+Rebuild, then reconnect the unit. `nix run github:jvitkauskas/m-flasher`
+tries it without installing, but without the udev rule only root can reach
+the unit, and the window does not open under `sudo`.
+
 ## More
 
 - [Using M-Flasher](docs/usage.md): each system, download mode, the actions,
